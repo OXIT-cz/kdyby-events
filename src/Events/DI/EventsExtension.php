@@ -222,7 +222,9 @@ class EventsExtension extends \Nette\DI\CompilerExtension
 	private function validateSubscribers(DIContainerBuilder $builder, Definition $manager)
 	{
 		foreach ($manager->getSetup() as $stt) {
-			if ($stt->getEntity() !== 'addEventSubscriber') {
+			// nette/di 3.2 normalizes setup to [@self, method]
+			$entity = $stt->getEntity();
+			if ((is_array($entity) ? end($entity) : $entity) !== 'addEventSubscriber') {
 				$this->allowedManagerSetup[] = $stt;
 				continue;
 			}
